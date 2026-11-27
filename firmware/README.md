@@ -1,1 +1,1 @@
-<h1>This is where firmware files will go once finished</h1>
+<h1>Firmware installation instructions will go here</h1>
