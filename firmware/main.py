@@ -9,7 +9,7 @@ from adafruit_midi.note_off import NoteOff
 from adafruit_midi.control_change import ControlChange
 
 from kmk.kmk_keyboard import KMKKeyboard
-from kmk.keys import KC, make_key
+from kmk.keys import KC, make_key, Key
 from kmk.scanners import DiodeOrientation
 from kmk.modules.midi import MidiKeys
 keyboard.modules.append(MidiKeys())
@@ -22,7 +22,7 @@ keyboard.col_pins = (board.GP1, board.GP2, board.GP3, board.GP4)
 keyboard.row_pins = (board.GP5, board.GP6, board.GP7, board.GP8, board.GP9, board.GP10)
 keyboard.diode_orientation = DiodeOrientation.ROW2COL
 
-midi = adafruit_midi.MIDI(midi_out=usb_midi.ports[1], out_channel=0)
+midi = adafruit_midi.MIDI(midi_out=usb_midi.ports[1])
 
 def midi_note_ch(note, velocity=127, channel=0):
     def on_press(key, keyboard, *args):
@@ -30,8 +30,6 @@ def midi_note_ch(note, velocity=127, channel=0):
 
     def on_release(key, keyboard, *args):
         midi.send(NoteOff(note, 0), channel=channel)
-
-
 
     return Key(on_press=on_press, on_release=on_release)
 
